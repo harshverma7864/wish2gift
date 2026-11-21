@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Contribution Received!</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; }
+        .header { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; padding: 40px 30px; text-align: center; }
+        .header h1 { margin: 0; font-size: 28px; }
+        .content { padding: 30px; }
+        .amount-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; padding: 30px; margin: 20px 0; text-align: center; color: white; }
+        .amount { font-size: 48px; font-weight: bold; margin: 10px 0; }
+        .from-name { font-size: 18px; opacity: 0.9; }
+        .fund-name { font-size: 14px; opacity: 0.8; margin-top: 10px; }
+        .message-box { background: #f8f9fa; border-radius: 10px; padding: 20px; margin: 20px 0; border-left: 4px solid #11998e; }
+        .message-box p { font-style: italic; color: #555; margin: 0; }
+        .cta-button { display: inline-block; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white !important; text-decoration: none; padding: 15px 40px; border-radius: 8px; font-weight: bold; margin: 20px 0; }
+        .footer { background: #f8f9fa; padding: 20px; text-align: center; color: #666; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 New Contribution! 🎉</h1>
+        </div>
+        
+        <div class="content">
+            <p>Dear <strong th:text="${hostName}">Host</strong>,</p>
+            
+            <p>Great news! You've received a new contribution to your fund!</p>
+            
+            <div class="amount-card">
+                <div class="from-name">From: <strong th:text="${guestName}">A Well-wisher</strong></div>
+                <div class="amount">₹<span th:text="${amount}">5,000</span></div>
+                <div class="fund-name">Contributed to: <span th:text="${fundName}">Honeymoon Fund</span></div>
+            </div>
+            
+            <div class="message-box" th:if="${message != ''}">
+                <strong>Their message:</strong>
+                <p th:text="${message}">Wishing you both a wonderful journey ahead!</p>
+            </div>
+            
+            <p>Don't forget to send them a thank you note!</p>
+            
+            <p style="text-align: center;">
+                <a href="https://giftwish.in/dashboard" class="cta-button">View Dashboard</a>
+            </p>
+            
+            <p>Congratulations on this contribution!<br/>
+            <strong>Team GiftWish</strong></p>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 GiftWish. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're Invited!</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 30px; text-align: center; }
+        .header h1 { margin: 0; font-size: 28px; }
+        .content { padding: 30px; }
+        .event-card { background: #f8f9fa; border-radius: 10px; padding: 25px; margin: 20px 0; border-left: 4px solid #667eea; }
+        .event-title { font-size: 22px; color: #333; margin-bottom: 10px; }
+        .event-detail { color: #666; margin: 8px 0; }
+        .event-detail strong { color: #333; }
+        .cta-button { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white !important; text-decoration: none; padding: 15px 40px; border-radius: 8px; font-weight: bold; margin: 20px 0; }
+        .wishlist-section { background: #fff3cd; border-radius: 10px; padding: 20px; margin-top: 25px; }
+        .wishlist-section h3 { color: #856404; margin-top: 0; }
+        .footer { background: #f8f9fa; padding: 20px; text-align: center; color: #666; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎊 You're Invited! 🎊</h1>
+        </div>
+        
+        <div class="content">
+            <p>Dear <strong th:text="${guestName}">Guest</strong>,</p>
+            
+            <p>We are delighted to invite you to our special celebration!</p>
+            
+            <div class="event-card">
+                <div class="event-title" th:text="${eventTitle}">Wedding Celebration</div>
+                <div class="event-detail"><strong>📅 Date:</strong> <span th:text="${eventDate}">January 15, 2027</span></div>
+                <div class="event-detail"><strong>👰🤵 Hosts:</strong> <span th:text="${hostNames}">Rahul & Priya</span></div>
+            </div>
+            
+            <p style="text-align: center;">
+                <a th:href="${rsvpLink}" class="cta-button">RSVP Now</a>
+            </p>
+            
+            <div class="wishlist-section">
+                <h3>🎁 View Our Wishlist</h3>
+                <p>We've created a wishlist of items we'd love for our new journey together. You can also contribute to our special funds like our Honeymoon or Home fund!</p>
+                <p>No pressure - your presence is the greatest gift. But if you'd like to contribute, every little bit helps!</p>
+            </div>
+            
+            <p>Your invitation code: <strong th:text="${invitationCode}">XXXXXX</strong></p>
+            
+            <p>We can't wait to celebrate with you!</p>
+            
+            <p>With love,<br/>
+            <strong th:text="${hostNames}">The Hosts</strong></p>
+        </div>
+        
+        <div class="footer">
+            <p>This invitation was sent via GiftWish - India's Favorite Gift Registry</p>
+            <p>© 2026 GiftWish. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+server:
+  port: ${PAYMENT_SERVICE_PORT:8084}
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/giftwish}
+    username: ${DATABASE_USERNAME:giftwish_user}
+    password: ${DATABASE_PASSWORD:giftwish_password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+# Razorpay Configuration
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID:rzp_test_xxx}
+  key-secret: ${RAZORPAY_KEY_SECRET:xxx}
+  webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:xxx}
+
+# Fee Configuration
+giftwish:
+  fees:
+    platform-rate: ${PLATFORM_FEE_RATE:0.025}  # 2.5%
+    gateway-rate: ${GATEWAY_FEE_RATE:0.02}     # 2%
+    gst-rate: ${GST_RATE:0.18}                 # 18%
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
