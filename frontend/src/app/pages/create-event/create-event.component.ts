@@ -91,6 +91,7 @@ interface WishlistItemForm {
                 [(ngModel)]="event.eventDate"
                 name="eventDate"
                 required
+                [min]="today"
                 class="form-control"
               />
             </div>
@@ -131,7 +132,7 @@ interface WishlistItemForm {
 
           <div class="form-actions">
             <a routerLink="/dashboard" class="btn btn-outline">{{ 'COMMON.CANCEL' | translate }}</a>
-            <button type="submit" class="btn btn-primary" [disabled]="!detailsForm.valid">
+            <button type="submit" class="btn btn-primary" [disabled]="!detailsForm.valid || event.eventDate < today">
               {{ 'COMMON.NEXT' | translate }} →
             </button>
           </div>
@@ -215,7 +216,7 @@ interface WishlistItemForm {
               type="button" 
               class="btn btn-secondary"
               (click)="addItem()"
-              [disabled]="!newItem.itemName || !newItem.targetAmount"
+              [disabled]="!newItem.itemName || !(newItem.targetAmount >= 100)"
             >
               + {{ 'CREATE_EVENT.ADD_ITEM' | translate }}
             </button>
@@ -615,6 +616,7 @@ interface WishlistItemForm {
 })
 export class CreateEventComponent {
   currentStep = 1;
+  today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   creating = false;
   error = '';
 
@@ -661,7 +663,7 @@ export class CreateEventComponent {
   }
 
   addItem(): void {
-    if (this.newItem.itemName && this.newItem.targetAmount > 0) {
+    if (this.newItem.itemName && this.newItem.targetAmount >= 100) {
       this.wishlistItems.push({ ...this.newItem });
       this.newItem = {
         itemName: '',

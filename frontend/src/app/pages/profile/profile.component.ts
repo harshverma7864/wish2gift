@@ -23,18 +23,17 @@ import { ApiService } from '../../core/services/api.service';
           <div class="avatar">
             {{ getInitials() }}
           </div>
-          <button class="btn btn-outline">Change Photo</button>
         </div>
 
         <form (ngSubmit)="saveProfile()" class="profile-form">
           <div class="form-row">
             <div class="form-group">
               <label>First Name</label>
-              <input type="text" [(ngModel)]="profile.firstName" name="firstName" required>
+              <input type="text" [(ngModel)]="profile.firstName" name="firstName" required maxlength="50">
             </div>
             <div class="form-group">
               <label>Last Name</label>
-              <input type="text" [(ngModel)]="profile.lastName" name="lastName" required>
+              <input type="text" [(ngModel)]="profile.lastName" name="lastName" maxlength="50">
             </div>
           </div>
 
@@ -46,7 +45,7 @@ import { ApiService } from '../../core/services/api.service';
 
           <div class="form-group">
             <label>Phone Number</label>
-            <input type="tel" [(ngModel)]="profile.phone" name="phone" placeholder="+91 9876543210">
+            <input type="tel" [(ngModel)]="profile.phone" name="phone" maxlength="15" placeholder="9876543210">
           </div>
 
           <div class="form-group">
@@ -70,12 +69,6 @@ import { ApiService } from '../../core/services/api.service';
             {{ message }}
           </div>
         </form>
-      </div>
-
-      <div class="danger-zone">
-        <h3>⚠️ Danger Zone</h3>
-        <p>Once you delete your account, there is no going back. Please be certain.</p>
-        <button class="btn btn-danger">Delete Account</button>
       </div>
     </div>
   `,
@@ -334,7 +327,8 @@ export class ProfileComponent implements OnInit {
     this.message = '';
 
     this.apiService.updateProfile(this.profile).subscribe({
-      next: () => {
+      next: (response) => {
+        this.authService.updateUser(response.data);
         this.message = 'Profile updated successfully!';
         this.isError = false;
         this.saving = false;

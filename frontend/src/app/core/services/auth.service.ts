@@ -46,7 +46,9 @@ export class AuthService {
   
   private loadStoredUser(): void {
     const userJson = localStorage.getItem(this.USER_KEY);
-    if (userJson) {
+    if (userJson && !this.isLoggedIn()) {
+      this.logout();
+    } else if (userJson) {
       try {
         this.currentUser.next(JSON.parse(userJson));
       } catch {
@@ -109,7 +111,20 @@ export class AuthService {
   }
   
   isLoggedIn(): boolean {
-    return !!this.getToken();
+    const token = this.getToken();
+    if (!token) return false;
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return payload.exp * 1000 > Date.now();
+    } catch {
+      return false;
+    }
+  }
+
+  /** Keeps the name shown in the navbar in step with profile edits. */
+  updateUser(user: User): void {
+    localStorage.setItem(this.USER_KEY, JSON.stringify(user));
+    this.currentUser.next(user);
   }
   
   getUser(): User | null {

@@ -31,24 +31,6 @@ interface FAQ {
       </div>
 
       <!-- Quick Links -->
-      <div class="quick-links">
-        <a class="quick-link" href="#getting-started">
-          <span class="link-icon">🚀</span>
-          <span>Getting Started</span>
-        </a>
-        <a class="quick-link" href="#events">
-          <span class="link-icon">🎉</span>
-          <span>Events</span>
-        </a>
-        <a class="quick-link" href="#payments">
-          <span class="link-icon">💳</span>
-          <span>Payments</span>
-        </a>
-        <a class="quick-link" href="#account">
-          <span class="link-icon">👤</span>
-          <span>Account</span>
-        </a>
-      </div>
 
       <!-- FAQs -->
       <div class="faq-section">

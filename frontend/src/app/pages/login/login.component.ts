@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, Router } from '@angular/router';
+import { RouterModule, Router, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth.service';
@@ -44,13 +44,6 @@ import { AuthService } from '../../core/services/auth.service';
               placeholder="{{ 'LOGIN.PASSWORD_PLACEHOLDER' | translate }}"
               class="form-control"
             />
-          </div>
-
-          <div class="form-options">
-            <label class="checkbox-label">
-              <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe" />
-              {{ 'LOGIN.REMEMBER_ME' | translate }}
-            </label>
           </div>
 
           <div *ngIf="error" class="error-message">
@@ -224,13 +217,13 @@ export class LoginComponent {
     email: '',
     password: ''
   };
-  rememberMe = false;
   loading = false;
   error = '';
 
   constructor(
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
   onSubmit(): void {
@@ -243,16 +236,14 @@ export class LoginComponent {
 
     this.authService.login(this.credentials.email, this.credentials.password).subscribe({
       next: (response) => {
-        console.log('Login success response:', response);
         if (response && response.success) {
-          this.router.navigate(['/dashboard']);
+          this.router.navigateByUrl(this.route.snapshot.queryParamMap.get('returnUrl') || '/dashboard');
         } else {
           this.error = response?.message || 'Login failed';
           this.loading = false;
         }
       },
       error: (err) => {
-        console.error('Login error:', err);
         // Handle different error response structures
         if (err.error?.message) {
           this.error = err.error.message;

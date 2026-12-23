@@ -33,7 +33,9 @@ public class AccountController {
     }
 
     record Register(@NotBlank @Email @Size(max = 255) String email,
-                    @NotBlank @Size(min = 8, max = 72) String password,
+                    @NotBlank @Size(min = 8, max = 72)
+                    @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).*$",
+                             message = "needs an uppercase letter, a lowercase letter, a number and a symbol") String password,
                     @NotBlank @Size(max = 50) String firstName,
                     @Size(max = 50) String lastName,
                     @Pattern(regexp = "^$|^[6-9]\\d{9}$", message = "must be a 10 digit Indian mobile number") String phone) {}

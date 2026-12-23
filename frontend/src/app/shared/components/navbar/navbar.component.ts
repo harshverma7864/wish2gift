@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { LanguageSwitcherComponent } from '../language-switcher/language-switcher.component';
 import { AuthService } from '../../../core/services/auth.service';
@@ -40,7 +40,7 @@ import { AuthService } from '../../../core/services/auth.service';
           
           @if (authService.isLoggedIn()) {
             <div class="user-menu">
-              <span class="user-name">{{ user?.fullName }}</span>
+              <span class="user-name">{{ user?.firstName }} {{ user?.lastName }}</span>
               <button class="btn btn-secondary btn-sm" (click)="logout()">
                 {{ 'NAVBAR.LOGOUT' | translate }}
               </button>
@@ -217,7 +217,7 @@ export class NavbarComponent {
   isMobileMenuOpen = false;
   user: any = null;
   
-  constructor(public authService: AuthService) {
+  constructor(public authService: AuthService, private router: Router) {
     this.user = this.authService.getUser();
     this.authService.currentUser$.subscribe(user => {
       this.user = user;
@@ -235,5 +235,6 @@ export class NavbarComponent {
   logout(): void {
     this.authService.logout();
     this.closeMobileMenu();
+    this.router.navigate(['/']);
   }
 }

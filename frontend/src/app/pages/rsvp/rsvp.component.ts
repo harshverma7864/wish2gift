@@ -11,6 +11,7 @@ import { ApiService } from '../../core/services/api.service';
   imports: [CommonModule, FormsModule, RouterModule, TranslateModule],
   template: `
     <div class="rsvp-container">
+      <div class="error-message" *ngIf="!event && error">{{ error }}</div>
       <div class="rsvp-card" *ngIf="event">
         <div class="rsvp-header">
           <h1>{{ 'RSVP.TITLE' | translate }}</h1>
@@ -22,7 +23,7 @@ import { ApiService } from '../../core/services/api.service';
         <form (ngSubmit)="submitRsvp()" #rsvpForm="ngForm" *ngIf="!submitted">
           <div class="form-group">
             <label>{{ 'RSVP.NAME' | translate }} *</label>
-            <input type="text" [(ngModel)]="rsvp.guestName" name="guestName" 
+            <input type="text" [(ngModel)]="rsvp.guestName" name="guestName" maxlength="100"
                    required class="form-control" />
           </div>
 
@@ -34,7 +35,7 @@ import { ApiService } from '../../core/services/api.service';
 
           <div class="form-group">
             <label>{{ 'RSVP.PHONE' | translate }}</label>
-            <input type="tel" [(ngModel)]="rsvp.phone" name="phone" class="form-control" />
+            <input type="tel" [(ngModel)]="rsvp.phone" name="phone" maxlength="15" class="form-control" />
           </div>
 
           <div class="form-group">
@@ -66,7 +67,7 @@ import { ApiService } from '../../core/services/api.service';
 
           <div class="form-group">
             <label>{{ 'RSVP.MESSAGE' | translate }}</label>
-            <textarea [(ngModel)]="rsvp.message" name="message" rows="3" 
+            <textarea [(ngModel)]="rsvp.message" name="message" rows="3" maxlength="500" 
                       class="form-control"></textarea>
           </div>
 

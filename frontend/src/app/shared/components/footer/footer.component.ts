@@ -24,16 +24,8 @@ import { TranslateModule } from '@ngx-translate/core';
             <h4>{{ 'FOOTER.QUICK_LINKS' | translate }}</h4>
             <a routerLink="/">{{ 'NAVBAR.HOME' | translate }}</a>
             <a routerLink="/events/create">Create Event</a>
-            <a href="#">{{ 'FOOTER.HOW_IT_WORKS' | translate }}</a>
-            <a href="#">{{ 'FOOTER.FAQ' | translate }}</a>
-          </div>
-          
-          <div class="footer-links">
-            <h4>{{ 'FOOTER.LEGAL' | translate }}</h4>
-            <a href="#">{{ 'FOOTER.FAQ' | translate }}</a>
-            <a href="#">{{ 'FOOTER.CONTACT' | translate }}</a>
-            <a href="#">{{ 'FOOTER.PRIVACY' | translate }}</a>
-            <a href="#">{{ 'FOOTER.TERMS' | translate }}</a>
+            <a routerLink="/help">{{ 'FOOTER.HOW_IT_WORKS' | translate }}</a>
+            <a routerLink="/help">{{ 'FOOTER.FAQ' | translate }}</a>
           </div>
           
           <div class="footer-payment">

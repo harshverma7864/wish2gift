@@ -49,7 +49,7 @@ public class EventController {
 
     record NewEvent(@NotBlank @Size(max = 200) String title, @Size(max = 200) String titleHindi,
                     @NotNull @Pattern(regexp = "WEDDING|ENGAGEMENT|BIRTHDAY|ANNIVERSARY|BABY_SHOWER|HOUSEWARMING|OTHER") String eventType,
-                    @NotNull LocalDate eventDate, @Size(max = 200) String venueName,
+                    @NotNull @FutureOrPresent LocalDate eventDate, @Size(max = 200) String venueName,
                     @Size(max = 2000) String description, @Size(max = 2000) String descriptionHindi,
                     @Size(max = 50) List<@Valid Item> wishlistItems) {}
 

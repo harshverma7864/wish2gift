@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { ApiService } from '../../core/services/api.service';
+import { AuthService } from '../../core/services/auth.service';
 
 interface WishlistItem {
   id: string;
@@ -48,7 +49,7 @@ interface Event {
           <p class="event-host">{{ 'EVENT.HOSTED_BY' | translate }} {{ event.hostName }}</p>
           <div class="event-meta">
             <span>📅 {{ event.eventDate | date:'fullDate' }}</span>
-            <span>📍 {{ event.venue }}</span>
+            <span *ngIf="event.venue">📍 {{ event.venue }}</span>
           </div>
         </div>
       </div>
@@ -129,6 +130,28 @@ interface Event {
             </a>
           </div>
         </div>
+      </div>
+
+      <div class="share-section">
+        <a [routerLink]="['/rsvp', event.id]" class="btn btn-primary">RSVP</a>
+      </div>
+
+      <!-- Host only: the server refuses everyone else -->
+      <div class="description-section" *ngIf="guests">
+        <h2>Guest replies ({{ guests.rsvps.length }})</h2>
+        <p *ngIf="!guests.rsvps.length">No replies yet.</p>
+        <p *ngFor="let r of guests.rsvps">
+          <strong>{{ r.guestName }}</strong> · {{ r.status }} · {{ r.guestCount }} guest(s) · {{ r.email }}
+          <span *ngIf="r.phone"> · {{ r.phone }}</span>
+          <span *ngIf="r.message"><br>“{{ r.message }}”</span>
+        </p>
+        <h2>Gifts received ({{ guests.gifts.length }})</h2>
+        <p *ngIf="!guests.gifts.length">No gifts yet.</p>
+        <p *ngFor="let g of guests.gifts">
+          <strong>{{ g.guestName }}</strong> · ₹{{ g.amount | number }}
+          <span *ngIf="g.anonymous"> · asked to stay anonymous</span>
+          <span *ngIf="g.message"><br>“{{ g.message }}”</span>
+        </p>
       </div>
 
       <!-- Share Section -->
@@ -507,6 +530,7 @@ interface Event {
 })
 export class EventDetailComponent implements OnInit {
   event: Event | null = null;
+  guests: any = null;
   loading = true;
   error = '';
   linkCopied = false;
@@ -514,13 +538,20 @@ export class EventDetailComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
     const eventId = this.route.snapshot.paramMap.get('id');
     if (eventId) {
       this.loadEvent(eventId);
+      if (this.authService.isLoggedIn()) {
+        this.apiService.get<any>(`/events/${eventId}/guests`).subscribe({
+          next: (response) => this.guests = response.data,
+          error: () => this.guests = null
+        });
+      }
     }
   }
 

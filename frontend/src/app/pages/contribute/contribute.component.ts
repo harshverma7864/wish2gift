@@ -100,7 +100,7 @@ interface PaymentOrder {
                   [(ngModel)]="contributor.phone"
                   name="phone"
                   required
-                  pattern="[0-9]{10}"
+                  pattern="[6-9][0-9]{9}"
                   class="form-control"
                   placeholder="{{ 'CONTRIBUTE.PHONE_PLACEHOLDER' | translate }}"
                 />
@@ -134,6 +134,7 @@ interface PaymentOrder {
                   name="amount"
                   required
                   min="100"
+                  max="500000"
                   class="form-control"
                   placeholder="0"
                   (ngModelChange)="calculateFees()"
@@ -211,6 +212,8 @@ interface PaymentOrder {
           </p>
         </form>
       </div>
+
+      <div class="error-message" *ngIf="!details && error">{{ error }}</div>
 
       <div class="loading" *ngIf="loading">
         {{ 'COMMON.LOADING' | translate }}...

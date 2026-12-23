@@ -68,7 +68,7 @@ import { AuthService } from '../../core/services/auth.service';
               name="phone"
               [(ngModel)]="user.phone"
               required
-              pattern="[0-9]{10}"
+              pattern="[6-9][0-9]{9}"
               placeholder="{{ 'REGISTER.PHONE_PLACEHOLDER' | translate }}"
               class="form-control"
             />
@@ -83,6 +83,8 @@ import { AuthService } from '../../core/services/auth.service';
               [(ngModel)]="user.password"
               required
               minlength="8"
+              maxlength="72"
+              pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,72}"
               placeholder="{{ 'REGISTER.PASSWORD_PLACEHOLDER' | translate }}"
               class="form-control"
             />
@@ -102,19 +104,6 @@ import { AuthService } from '../../core/services/auth.service';
             />
           </div>
 
-          <div class="form-group">
-            <label class="checkbox-label">
-              <input 
-                type="checkbox" 
-                [(ngModel)]="acceptTerms"
-                name="acceptTerms"
-                required
-              />
-              {{ 'REGISTER.ACCEPT_TERMS' | translate }}
-              <a href="#" target="_blank">{{ 'REGISTER.TERMS_LINK' | translate }}</a>
-            </label>
-          </div>
-
           <div *ngIf="error" class="error-message">
             {{ error }}
           </div>
@@ -126,7 +115,7 @@ import { AuthService } from '../../core/services/auth.service';
           <button 
             type="submit" 
             class="btn btn-primary btn-block"
-            [disabled]="!registerForm.valid || loading || !acceptTerms || passwordMismatch"
+            [disabled]="!registerForm.valid || loading || passwordMismatch"
           >
             <span *ngIf="!loading">{{ 'REGISTER.SUBMIT' | translate }}</span>
             <span *ngIf="loading">{{ 'REGISTER.LOADING' | translate }}</span>
@@ -306,7 +295,6 @@ export class RegisterComponent {
     password: ''
   };
   confirmPassword = '';
-  acceptTerms = false;
   loading = false;
   error = '';
 
@@ -320,7 +308,7 @@ export class RegisterComponent {
   }
 
   onSubmit(): void {
-    if (this.passwordMismatch || !this.acceptTerms) {
+    if (this.passwordMismatch) {
       return;
     }
 
@@ -335,7 +323,6 @@ export class RegisterComponent {
       this.user.phone
     ).subscribe({
       next: (response) => {
-        console.log('Register success response:', response);
         if (response && response.success) {
           this.router.navigate(['/dashboard']);
         } else {
@@ -344,7 +331,6 @@ export class RegisterComponent {
         }
       },
       error: (err) => {
-        console.error('Register error:', err);
         // Handle different error response structures
         if (err.error?.message) {
           this.error = err.error.message;
