@@ -13,7 +13,7 @@ import { TranslateModule } from '@ngx-translate/core';
         <div class="footer-content">
           <div class="footer-brand">
             <div class="logo">
-              <img src="assets/images/logo.jpeg" alt="Wish2Gift Logo" class="logo-img" />
+              <img src="assets/images/logo.svg" alt="Wish2Gift Logo" class="logo-img" />
               <span class="logo-text">Wish2Gift</span>
             </div>
             <p class="tagline">{{ 'FOOTER.TAGLINE' | translate }}</p>
