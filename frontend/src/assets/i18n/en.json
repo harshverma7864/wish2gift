@@ -205,7 +205,7 @@
     "MESSAGE": "Message for the hosts",
     "SUBMIT": "Submit RSVP",
     "SUCCESS_TITLE": "RSVP Submitted!",
-    "SUCCESS_MESSAGE": "Thank you for your response. The hosts have been notified.",
+    "SUCCESS_MESSAGE": "Thank you for your response. The hosts can see it on their event page.",
     "VIEW_EVENT": "View Event"
   },
   "EVENT_TYPES": {
@@ -225,7 +225,7 @@
   },
   "SUCCESS": {
     "TITLE": "Thank You!",
-    "MESSAGE": "Your contribution has been received successfully. The hosts have been notified.",
+    "MESSAGE": "Your contribution has been received successfully. The hosts can see it on their event page.",
     "VIEW_EVENT": "View Event",
     "GO_HOME": "Go to Home"
   }
