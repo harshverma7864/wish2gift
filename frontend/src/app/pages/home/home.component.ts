@@ -3,10 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
+import { CoupleComponent } from '../../shared/components/couple/couple.component';
+
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, TranslateModule],
+  imports: [CoupleComponent, CommonModule, RouterModule, TranslateModule],
   template: `
     <section class="hero">
       <div class="toran" aria-hidden="true"></div>
@@ -19,20 +21,10 @@ import { TranslateModule } from '@ngx-translate/core';
             <a routerLink="/login" class="btn btn-outline btn-lg">{{ 'HOME.LOGIN' | translate }}</a>
           </div>
         </div>
-        <div class="sample">
-          <div class="sample-inner">
-            <span class="sample-tag">{{ 'HOME.SAMPLE_TAG' | translate }}</span>
-            <h3>{{ 'HOME.SAMPLE_TITLE' | translate }}</h3>
-            <div class="sample-row">
-              <p><span>{{ 'HOME.SAMPLE_ITEM1' | translate }}</span><span>72%</span></p>
-              <div class="sample-bar"><i style="width: 72%"></i></div>
-            </div>
-            <div class="sample-row">
-              <p><span>{{ 'HOME.SAMPLE_ITEM2' | translate }}</span><span>45%</span></p>
-              <div class="sample-bar"><i style="width: 45%"></i></div>
-            </div>
-          </div>
-        </div>
+        <div class="hero-art"><app-couple></app-couple></div>
+      </div>
+      <div class="petals" aria-hidden="true">
+        @for (p of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track p) { <i></i> }
       </div>
     </section>
 
@@ -72,6 +64,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
     <section class="cta container">
       <div class="cta-box">
+        <app-couple></app-couple>
         <h2>{{ 'HOME.CTA_TITLE' | translate }}</h2>
         <p>{{ 'HOME.CTA_SUBTITLE' | translate }}</p>
         <a routerLink="/register" class="btn btn-primary btn-lg">{{ 'HOME.GET_STARTED' | translate }}</a>

@@ -3,14 +3,16 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
+import { CoupleComponent } from '../../shared/components/couple/couple.component';
+
 @Component({
   selector: 'app-contribution-success',
   standalone: true,
-  imports: [CommonModule, RouterModule, TranslateModule],
+  imports: [CoupleComponent, CommonModule, RouterModule, TranslateModule],
   template: `
     <div class="success-container">
       <div class="success-card">
-        <div class="success-icon">🎉</div>
+        <app-couple></app-couple>
         <h1>{{ 'SUCCESS.TITLE' | translate }}</h1>
         <p class="amount">₹{{ amount | number }}</p>
         <p class="message">{{ 'SUCCESS.MESSAGE' | translate }}</p>
