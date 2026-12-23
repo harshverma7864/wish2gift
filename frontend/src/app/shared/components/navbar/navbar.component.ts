@@ -14,8 +14,8 @@ import { AuthService } from '../../../core/services/auth.service';
       <div class="container navbar-container">
         <!-- Logo -->
         <a routerLink="/" class="logo">
-          <img src="assets/images/logo.jpeg" alt="GiftWish Logo" class="logo-img" />
-          <span class="logo-text">GiftWish</span>
+          <img src="assets/images/logo.jpeg" alt="Wish2Gift Logo" class="logo-img" />
+          <span class="logo-text">Wish2Gift</span>
         </a>
         
         <!-- Desktop Navigation -->

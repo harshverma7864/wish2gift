@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ApiService } from '../../core/services/api.service';
-import { RazorpayService, RazorpayOptions } from '../../core/services/razorpay.service';
+import { RazorpayService, RazorpayOptions, RazorpayResponse } from '../../core/services/razorpay.service';
 
 interface ContributionDetails {
   eventId: string;
@@ -22,7 +22,13 @@ interface FeeBreakdown {
   gatewayFee: number;
   gst: number;
   totalFees: number;
-  hostReceives: number;
+  total: number;
+}
+
+interface PaymentOrder {
+  razorpayOrderId: string;
+  keyId: string;
+  amountInPaise: number;
 }
 
 @Component({
@@ -146,19 +152,19 @@ interface FeeBreakdown {
             </div>
             <div class="fee-item sub">
               <span>{{ 'CONTRIBUTE.PLATFORM_FEE' | translate }} (2.5%)</span>
-              <span>- ₹{{ fees.platformFee | number:'1.2-2' }}</span>
+              <span>+ ₹{{ fees.platformFee | number:'1.2-2' }}</span>
             </div>
             <div class="fee-item sub">
               <span>{{ 'CONTRIBUTE.GATEWAY_FEE' | translate }} (2%)</span>
-              <span>- ₹{{ fees.gatewayFee | number:'1.2-2' }}</span>
+              <span>+ ₹{{ fees.gatewayFee | number:'1.2-2' }}</span>
             </div>
             <div class="fee-item sub">
               <span>{{ 'CONTRIBUTE.GST' | translate }} (18%)</span>
-              <span>- ₹{{ fees.gst | number:'1.2-2' }}</span>
+              <span>+ ₹{{ fees.gst | number:'1.2-2' }}</span>
             </div>
             <div class="fee-item total">
-              <span>{{ 'CONTRIBUTE.HOST_RECEIVES' | translate }}</span>
-              <span class="highlight">₹{{ fees.hostReceives | number:'1.2-2' }}</span>
+              <span>{{ 'CONTRIBUTE.TOTAL_PAYABLE' | translate }}</span>
+              <span class="highlight">₹{{ fees.total | number:'1.2-2' }}</span>
             </div>
           </div>
 
@@ -195,7 +201,7 @@ interface FeeBreakdown {
             [disabled]="!contributeForm.valid || processing || contribution.amount < 100"
           >
             <span *ngIf="!processing">
-              {{ 'CONTRIBUTE.PAY' | translate }} ₹{{ contribution.amount | number }}
+              {{ 'CONTRIBUTE.PAY' | translate }} ₹{{ (fees?.total ?? contribution.amount) | number }}
             </span>
             <span *ngIf="processing">{{ 'CONTRIBUTE.PROCESSING' | translate }}...</span>
           </button>
@@ -521,9 +527,9 @@ export class ContributeComponent implements OnInit {
       ? `/events/${eventId}/items/${itemId}/contribute-details`
       : `/events/${eventId}/contribute-details`;
 
-    this.apiService.get<ContributionDetails>(url).subscribe({
-      next: (details) => {
-        this.details = details;
+    this.apiService.get<{ data: ContributionDetails }>(url).subscribe({
+      next: (response) => {
+        this.details = response.data;
         this.loading = false;
       },
       error: () => {
@@ -550,9 +556,10 @@ export class ContributeComponent implements OnInit {
       return;
     }
 
-    const platformFee = amount * 0.025; // 2.5%
-    const gatewayFee = amount * 0.02;   // 2%
-    const gst = (platformFee + gatewayFee) * 0.18; // 18% GST on fees
+    const paise = (value: number) => Math.round(value * 100) / 100;
+    const platformFee = paise(amount * 0.025); // 2.5%
+    const gatewayFee = paise(amount * 0.02);   // 2%
+    const gst = paise((platformFee + gatewayFee) * 0.18); // 18% GST on fees
     const totalFees = platformFee + gatewayFee + gst;
 
     this.fees = {
@@ -561,7 +568,7 @@ export class ContributeComponent implements OnInit {
       gatewayFee,
       gst,
       totalFees,
-      hostReceives: amount - totalFees
+      total: paise(amount + totalFees)
     };
   }
 
@@ -583,11 +590,9 @@ export class ContributeComponent implements OnInit {
       anonymous: this.contribution.anonymous
     };
 
-    this.apiService.post<{ orderId: string; razorpayOrderId: string }>('/payments/create-order', orderPayload)
+    this.apiService.post<{ data: PaymentOrder }>('/payments/orders', orderPayload)
       .subscribe({
-        next: (response) => {
-          this.openRazorpay(response.razorpayOrderId, response.orderId);
-        },
+        next: (response) => this.openRazorpay(response.data),
         error: (err) => {
           this.error = err.error?.message || 'Failed to create payment order';
           this.processing = false;
@@ -595,16 +600,14 @@ export class ContributeComponent implements OnInit {
       });
   }
 
-  openRazorpay(razorpayOrderId: string, orderId: string): void {
-    const currentLang = this.translate.currentLang || 'en';
-    
+  openRazorpay(order: PaymentOrder): void {
     const options: RazorpayOptions = {
-      key: 'rzp_test_your_key_here', // Replace with actual key from environment
-      amount: this.contribution.amount * 100, // Amount in paise
+      key: order.keyId,
+      amount: order.amountInPaise,
       currency: 'INR',
-      name: 'GiftWish Portal',
+      name: 'Wish2Gift',
       description: this.details?.itemName || this.details?.eventName || 'Gift Contribution',
-      order_id: razorpayOrderId,
+      order_id: order.razorpayOrderId,
       prefill: {
         name: this.contributor.name,
         email: this.contributor.email,
@@ -614,7 +617,7 @@ export class ContributeComponent implements OnInit {
         color: '#667eea'
       },
       handler: (response) => {
-        this.verifyPayment(orderId, response);
+        this.verifyPayment(response);
       },
       modal: {
         ondismiss: () => {
@@ -626,9 +629,8 @@ export class ContributeComponent implements OnInit {
     this.razorpayService.openWithOptions(options);
   }
 
-  verifyPayment(orderId: string, razorpayResponse: any): void {
+  verifyPayment(razorpayResponse: RazorpayResponse): void {
     const verifyPayload = {
-      orderId,
       razorpayPaymentId: razorpayResponse.razorpay_payment_id,
       razorpayOrderId: razorpayResponse.razorpay_order_id,
       razorpaySignature: razorpayResponse.razorpay_signature

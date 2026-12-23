@@ -19,7 +19,6 @@ interface DashboardStats {
   totalEvents: number;
   totalCollected: number;
   totalGuests: number;
-  pendingPayouts: number;
 }
 
 @Component({
@@ -61,20 +60,12 @@ interface DashboardStats {
             <p>{{ 'DASHBOARD.TOTAL_GUESTS' | translate }}</p>
           </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-icon">📤</div>
-          <div class="stat-info">
-            <h3>₹{{ stats.pendingPayouts | number }}</h3>
-            <p>{{ 'DASHBOARD.PENDING_PAYOUTS' | translate }}</p>
-          </div>
-        </div>
       </div>
 
       <!-- Events Section -->
       <div class="events-section">
         <div class="section-header">
           <h2>{{ 'DASHBOARD.YOUR_EVENTS' | translate }}</h2>
-          <a routerLink="/events" class="view-all">{{ 'DASHBOARD.VIEW_ALL' | translate }} →</a>
         </div>
 
         <div *ngIf="loading" class="loading">
@@ -123,10 +114,6 @@ interface DashboardStats {
           <a routerLink="/events/create" class="action-card">
             <span class="action-icon">➕</span>
             <span>{{ 'DASHBOARD.ACTION_CREATE_EVENT' | translate }}</span>
-          </a>
-          <a routerLink="/payouts" class="action-card">
-            <span class="action-icon">💳</span>
-            <span>{{ 'DASHBOARD.ACTION_REQUEST_PAYOUT' | translate }}</span>
           </a>
           <a routerLink="/profile" class="action-card">
             <span class="action-icon">👤</span>
@@ -437,8 +424,7 @@ export class DashboardComponent implements OnInit {
   stats: DashboardStats = {
     totalEvents: 0,
     totalCollected: 0,
-    totalGuests: 0,
-    pendingPayouts: 0
+    totalGuests: 0
   };
 
   constructor(
@@ -458,10 +444,9 @@ export class DashboardComponent implements OnInit {
     // Load events using the typed method
     this.apiService.getMyEvents().subscribe({
       next: (response) => {
-        console.log('Events response:', response);
         // ApiResponse wraps PagedResponse which has content array
         const events = response?.data?.content || [];
-        this.events = events.slice(0, 4); // Show only first 4
+        this.events = events;
         this.calculateStats(events);
         this.loading = false;
       },
@@ -477,7 +462,6 @@ export class DashboardComponent implements OnInit {
     this.stats.totalEvents = events.length;
     this.stats.totalCollected = events.reduce((sum, e) => sum + (e.totalCollected || 0), 0);
     this.stats.totalGuests = events.reduce((sum, e) => sum + (e.guestCount || 0), 0);
-    // Pending payouts would come from a separate API
   }
 
   getEventTypeIcon(type: string): string {

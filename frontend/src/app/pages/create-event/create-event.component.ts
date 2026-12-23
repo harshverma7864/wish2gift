@@ -689,7 +689,7 @@ export class CreateEventComponent {
 
     this.apiService.post('/events', payload).subscribe({
       next: (response: any) => {
-        this.router.navigate(['/events', response.id]);
+        this.router.navigate(['/events', response.data.id]);
       },
       error: (err) => {
         this.error = err.error?.message || 'Failed to create event. Please try again.';

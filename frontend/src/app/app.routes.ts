@@ -22,10 +22,6 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/profile/profile.component').then(m => m.ProfileComponent)
   },
   {
-    path: 'payouts',
-    loadComponent: () => import('./pages/payouts/payouts.component').then(m => m.PayoutsComponent)
-  },
-  {
     path: 'help',
     loadComponent: () => import('./pages/help/help.component').then(m => m.HelpComponent)
   },

@@ -194,7 +194,7 @@ export class RsvpComponent implements OnInit {
 
   loadEvent(): void {
     this.apiService.get<any>(`/events/${this.eventId}`).subscribe({
-      next: (event) => this.event = event,
+      next: (response) => this.event = response.data,
       error: () => this.error = 'Event not found'
     });
   }

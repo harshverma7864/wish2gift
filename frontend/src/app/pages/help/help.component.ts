@@ -66,65 +66,6 @@ interface FAQ {
           </div>
         </div>
       </div>
-
-      <!-- Contact Form -->
-      <div class="contact-section">
-        <h2>Still Need Help?</h2>
-        <p>Our support team is here to assist you</p>
-
-        <form (ngSubmit)="submitTicket()" class="contact-form">
-          <div class="form-group">
-            <label>Subject</label>
-            <input type="text" [(ngModel)]="ticket.subject" name="subject" required
-                   placeholder="Brief description of your issue">
-          </div>
-
-          <div class="form-group">
-            <label>Category</label>
-            <select [(ngModel)]="ticket.category" name="category" required>
-              <option value="">Select a category</option>
-              <option value="events">Events</option>
-              <option value="payments">Payments & Payouts</option>
-              <option value="account">Account Issues</option>
-              <option value="technical">Technical Problems</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>Description</label>
-            <textarea [(ngModel)]="ticket.description" name="description" rows="5" required
-                      placeholder="Please describe your issue in detail"></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary" [disabled]="submitting">
-            {{ submitting ? 'Submitting...' : 'Submit Ticket' }}
-          </button>
-        </form>
-
-        <div *ngIf="message" class="message" [class.success]="!isError" [class.error]="isError">
-          {{ message }}
-        </div>
-      </div>
-
-      <!-- Contact Info -->
-      <div class="contact-info">
-        <div class="contact-card">
-          <span class="contact-icon">📧</span>
-          <h3>Email Us</h3>
-          <p>support&#64;giftwish.com</p>
-        </div>
-        <div class="contact-card">
-          <span class="contact-icon">📞</span>
-          <h3>Call Us</h3>
-          <p>+91 1800-123-4567</p>
-        </div>
-        <div class="contact-card">
-          <span class="contact-icon">💬</span>
-          <h3>Live Chat</h3>
-          <p>Available 9 AM - 6 PM IST</p>
-        </div>
-      </div>
     </div>
   `,
   styles: [`
@@ -397,15 +338,6 @@ interface FAQ {
 })
 export class HelpComponent {
   searchQuery = '';
-  submitting = false;
-  message = '';
-  isError = false;
-
-  ticket = {
-    subject: '',
-    category: '',
-    description: ''
-  };
 
   faqs: FAQ[] = [
     {
@@ -419,28 +351,28 @@ export class HelpComponent {
       isOpen: false
     },
     {
-      question: 'When will I receive my payouts?',
-      answer: 'You can request a payout anytime once you have a minimum balance of ₹100. Payouts are typically processed within 3-5 business days and transferred directly to your linked bank account.',
+      question: 'When will I receive my money?',
+      answer: 'Online payouts are not available yet. Wish2Gift is currently running in test mode, so no real money is collected.',
       isOpen: false
     },
     {
-      question: 'Is there a fee for using GiftWish?',
-      answer: 'GiftWish charges a small platform fee of 2.5% on the total contributions received. Payment gateway charges may apply additionally based on the payment method used by contributors.',
+      question: 'Is there a fee for using Wish2Gift?',
+      answer: 'Creating an event is free. Guests pay a 2.5% platform fee, a 2% payment gateway fee and 18% GST on those fees, on top of their gift. The host is credited the full gift amount.',
       isOpen: false
     },
     {
       question: 'How do I add items to my wishlist?',
-      answer: 'While creating or editing an event, you can add wishlist items. Each item can have a name, description, image, and target amount. Guests can then contribute towards specific items they want to gift you.',
+      answer: 'Add wishlist items while creating your event. Each item has a name, a short description and a target amount.',
       isOpen: false
     },
     {
       question: 'Can I edit my event after creating it?',
-      answer: 'Yes, you can edit your event details, wishlist items, and other settings anytime from your Dashboard. Simply click on the event and select "Edit Event".',
+      answer: 'Editing an event is not available yet. Please check the details carefully before you create it.',
       isOpen: false
     },
     {
       question: 'How do I track contributions?',
-      answer: 'All contributions are tracked in real-time on your event dashboard. You can see who contributed, how much, and any messages they left. You can also see progress towards wishlist items.',
+      answer: 'Your dashboard shows the total collected for each event, and the event page shows progress for each wishlist item.',
       isOpen: false
     },
     {
@@ -466,22 +398,5 @@ export class HelpComponent {
         faq.answer.toLowerCase().includes(query)
       );
     }
-  }
-
-  submitTicket(): void {
-    if (!this.ticket.subject || !this.ticket.category || !this.ticket.description) {
-      this.message = 'Please fill in all fields';
-      this.isError = true;
-      return;
-    }
-
-    this.submitting = true;
-    // Would call API here
-    setTimeout(() => {
-      this.message = 'Your support ticket has been submitted. We\'ll get back to you within 24 hours.';
-      this.isError = false;
-      this.submitting = false;
-      this.ticket = { subject: '', category: '', description: '' };
-    }, 1000);
   }
 }

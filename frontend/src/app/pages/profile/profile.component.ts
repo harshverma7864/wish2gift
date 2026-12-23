@@ -314,6 +314,13 @@ export class ProfileComponent implements OnInit {
       this.profile.lastName = user.lastName || '';
       this.profile.email = user.email || '';
     }
+    this.apiService.getProfile().subscribe({
+      next: (response) => {
+        for (const key of Object.keys(this.profile) as (keyof typeof this.profile)[]) {
+          this.profile[key] = response.data[key] || '';
+        }
+      }
+    });
   }
 
   getInitials(): string {
@@ -327,7 +334,7 @@ export class ProfileComponent implements OnInit {
     this.message = '';
 
     this.apiService.updateProfile(this.profile).subscribe({
-      next: (response) => {
+      next: () => {
         this.message = 'Profile updated successfully!';
         this.isError = false;
         this.saving = false;

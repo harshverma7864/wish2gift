@@ -525,12 +525,12 @@ export class EventDetailComponent implements OnInit {
   }
 
   loadEvent(eventId: string): void {
-    this.apiService.get<Event>(`/events/${eventId}`).subscribe({
-      next: (event) => {
-        this.event = event;
+    this.apiService.get<{ data: Event }>(`/events/${eventId}`).subscribe({
+      next: (response) => {
+        this.event = response.data;
         this.loading = false;
       },
-      error: (err) => {
+      error: () => {
         this.error = 'Event not found';
         this.loading = false;
       }

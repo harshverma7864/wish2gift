@@ -1,0 +1,21 @@
+# Builds the Angular site and the Java app into one container.
+FROM node:22-alpine AS web
+WORKDIR /web
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build:prod
+
+FROM maven:3.9-eclipse-temurin-17 AS api
+WORKDIR /api
+COPY backend/app/pom.xml ./
+RUN mvn -B dependency:go-offline
+COPY backend/app/src ./src
+COPY --from=web /web/dist/giftwish-frontend/browser ./src/main/resources/static
+RUN mvn -B package -DskipTests
+
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+COPY --from=api /api/target/app.jar app.jar
+USER 1000
+CMD ["java", "-XX:MaxRAMPercentage=75", "-XX:TieredStopAtLevel=1", "-jar", "app.jar"]

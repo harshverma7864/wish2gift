@@ -59,7 +59,6 @@ export class AuthService {
     return this.http.post<ApiResponse<AuthResponseData>>(`${this.API_URL}/login`, { email, password })
       .pipe(
         tap(response => {
-          console.log('Login response:', response);
           if (response && response.data) {
             this.saveAuthData(response.data);
           }
@@ -76,7 +75,6 @@ export class AuthService {
       phone
     }).pipe(
       tap(response => {
-        console.log('Register response:', response);
         if (response && response.data) {
           this.saveAuthData(response.data);
         }

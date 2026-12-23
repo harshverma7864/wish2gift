@@ -51,9 +51,6 @@ import { AuthService } from '../../core/services/auth.service';
               <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe" />
               {{ 'LOGIN.REMEMBER_ME' | translate }}
             </label>
-            <a routerLink="/forgot-password" class="forgot-link">
-              {{ 'LOGIN.FORGOT_PASSWORD' | translate }}
-            </a>
           </div>
 
           <div *ngIf="error" class="error-message">
