@@ -71,7 +71,7 @@ interface Event {
           </div>
           <div class="progress-stats">
             <span>{{ progressPercent | number:'1.0-0' }}% {{ 'EVENT.FUNDED' | translate }}</span>
-            <span>{{ event.guestCount }} {{ 'EVENT.CONTRIBUTORS' | translate }}</span>
+            <span>{{ 'EVENT.CONTRIBUTORS' | translate }}: {{ event.guestCount }}</span>
           </div>
         </div>
       </div>
@@ -106,7 +106,7 @@ interface Event {
                 </div>
                 <div class="progress-text">
                   <span>₹{{ item.collectedAmount | number }} / ₹{{ item.targetAmount | number }}</span>
-                  <span>{{ item.contributors }} {{ 'EVENT.GIFTS' | translate }}</span>
+                  <span>{{ 'EVENT.GIFTS' | translate }}: {{ item.contributors }}</span>
                 </div>
               </div>
 
