@@ -5,6 +5,8 @@ import { TranslateModule } from '@ngx-translate/core';
 
 import { CoupleComponent } from '../../shared/components/couple/couple.component';
 
+import { AuthService } from '../../core/services/auth.service';
+
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -17,8 +19,13 @@ import { CoupleComponent } from '../../shared/components/couple/couple.component
           <h1>{{ 'HOME.HERO_TITLE' | translate }}</h1>
           <p class="hero-subtitle">{{ 'HOME.HERO_SUBTITLE' | translate }}</p>
           <div class="hero-buttons">
-            <a routerLink="/register" class="btn btn-primary btn-lg">{{ 'HOME.CREATE_REGISTRY' | translate }}</a>
-            <a routerLink="/login" class="btn btn-outline btn-lg">{{ 'HOME.LOGIN' | translate }}</a>
+            @if (auth.isLoggedIn()) {
+              <a routerLink="/events/create" class="btn btn-primary btn-lg">{{ 'DASHBOARD.CREATE_EVENT' | translate }}</a>
+              <a routerLink="/dashboard" class="btn btn-outline btn-lg">{{ 'NAVBAR.DASHBOARD' | translate }}</a>
+            } @else {
+              <a routerLink="/register" class="btn btn-primary btn-lg">{{ 'HOME.CREATE_REGISTRY' | translate }}</a>
+              <a routerLink="/login" class="btn btn-outline btn-lg">{{ 'HOME.LOGIN' | translate }}</a>
+            }
           </div>
         </div>
         <div class="hero-art"><app-couple></app-couple></div>
@@ -62,6 +69,7 @@ import { CoupleComponent } from '../../shared/components/couple/couple.component
       </div>
     </section>
 
+    @if (!auth.isLoggedIn()) {
     <section class="cta container">
       <div class="cta-box">
         <app-couple></app-couple>
@@ -70,6 +78,9 @@ import { CoupleComponent } from '../../shared/components/couple/couple.component
         <a routerLink="/register" class="btn btn-primary btn-lg">{{ 'HOME.GET_STARTED' | translate }}</a>
       </div>
     </section>
+    }
   `
 })
-export class HomeComponent {}
+export class HomeComponent {
+  constructor(public auth: AuthService) {}
+}

@@ -109,6 +109,7 @@ app-home .hero .btn-primary:hover, app-home .cta .btn-primary:hover { background
 app-home .hero .btn-outline { color: #fff; border-color: rgba(255,255,255,.55); }
 app-home .hero .btn-outline:hover { background: #fff; color: var(--wine); }
 app-home .how-it-works, app-home .features { padding-top: 80px; }
+app-home .features:last-child { padding-bottom: 80px; }
 app-home h2 { margin-bottom: 32px; }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: step; }
 .step { counter-increment: step; padding-top: 18px; border-top: 3px solid var(--wine); }
