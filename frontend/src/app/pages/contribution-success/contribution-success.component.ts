@@ -25,46 +25,7 @@ import { TranslateModule } from '@ngx-translate/core';
         </div>
       </div>
     </div>
-  `,
-  styles: [`
-    .success-container {
-      min-height: calc(100vh - 140px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    }
-    .success-card {
-      background: white;
-      padding: 3rem;
-      border-radius: 20px;
-      text-align: center;
-      max-width: 450px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    }
-    .success-icon { font-size: 5rem; margin-bottom: 1rem; }
-    h1 { color: #333; margin-bottom: 0.5rem; }
-    .amount { font-size: 2.5rem; font-weight: 700; color: #667eea; margin-bottom: 0.5rem; }
-    .message { color: #666; margin-bottom: 2rem; }
-    .actions { display: flex; flex-direction: column; gap: 1rem; }
-    .btn {
-      padding: 1rem 2rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      text-align: center;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-    }
-    .btn-outline {
-      background: white;
-      border: 2px solid #667eea;
-      color: #667eea;
-    }
-  `]
+  `
 })
 export class ContributionSuccessComponent implements OnInit {
   eventId = '';

@@ -28,19 +28,7 @@ import { FooterComponent } from './shared/components/footer/footer.component';
       
       <app-footer></app-footer>
     </div>
-  `,
-  styles: [`
-    .app-container {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    
-    .main-content {
-      flex: 1;
-      padding-top: 70px; /* Navbar height */
-    }
-  `]
+  `
 })
 export class AppComponent implements OnInit {
   
